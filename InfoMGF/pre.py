@@ -96,7 +96,9 @@ def run_on_gpu(rank, args, all_rows, splits, region_map, global_edges):
         torch.cuda.set_device(rank)
     print(f"Process {rank} is using {device}")
 
+
     if args.model_type == "cnn":
+
         conv = ConvOnlyFeatureExtractor(
             out_size=args.node_out_size,
             conv_channels=[32, 32, 16],
@@ -151,6 +153,7 @@ def main():
     parser.add_argument('--w2', type=float, default=0.5)
     parser.add_argument('--fs', type=float, default=1.0)
     parser.add_argument('--model_type', type=str, default='cnn', choices=['cnn', 'cnn_lstm'])
+    parser.add_argument('--feature_type', type=str, default='oxy')
     parser.add_argument('--node_out_size', type=int, default=32)
     parser.add_argument('--batch_size', type=int, default=16)
     parser.add_argument('--nprocs', type=int, default=torch.cuda.device_count())

@@ -15,8 +15,10 @@ def acm_params():
     # Experimental setting
     parser.add_argument('-dataset', type=str, default='acm',
                         choices=['acm', 'yelp', 'dblp', 'mag'])
+
     parser.add_argument('-processed_dir', type=str, default='processed_data',
                         help='Directory containing processed data files')
+
     parser.add_argument('-ntrials', type=int, default=5)
     parser.add_argument('-sparse', type=int, default=False)
     parser.add_argument('-eval_freq', type=int, default=10)
@@ -69,6 +71,7 @@ def dblp_params():
                         choices=['acm', 'yelp', 'dblp', 'mag'])
     parser.add_argument('-processed_dir', type=str, default='processed_data',
                         help='Directory containing processed data files')
+
     parser.add_argument('-ntrials', type=int, default=5)
     parser.add_argument('-sparse', type=int, default=False)
     parser.add_argument('-eval_freq', type=int, default=10)
@@ -119,8 +122,10 @@ def yelp_params():
     # Experimental setting
     parser.add_argument('-dataset', type=str, default='yelp',
                         choices=['acm', 'yelp', 'dblp', 'mag'])
+
     parser.add_argument('-processed_dir', type=str, default='processed_data',
                         help='Directory containing processed data files')
+
     parser.add_argument('-ntrials', type=int, default=5)
     parser.add_argument('-sparse', type=int, default=False)
     parser.add_argument('-eval_freq', type=int, default=10)
@@ -170,8 +175,10 @@ def mag_params():
     # Experimental setting
     parser.add_argument('-dataset', type=str, default='mag',
                         choices=['acm', 'yelp', 'dblp', 'mag'])
+
     parser.add_argument('-processed_dir', type=str, default='processed_data',
                         help='Directory containing processed data files')
+
     parser.add_argument('-ntrials', type=int, default=5)
     parser.add_argument('-sparse', type=int, default=True)
     parser.add_argument('-eval_freq', type=int, default=50)

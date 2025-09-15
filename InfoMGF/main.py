@@ -8,7 +8,8 @@ import torch.nn.functional as F
 
 from data_loader import RestingDataModule
 from model import GCN, GCL, AGG
-from graph_learner import ATT_learner
+from graph_learner import *
+
 from utils import *
 from params import *
 from augment import *
@@ -16,6 +17,7 @@ from sklearn.cluster import KMeans
 from kmeans_pytorch import kmeans as KMeans_py
 from sklearn.metrics import f1_score
 from utils_graph_build import build_intra_region_view_mi, build_global_view
+
 
 import random
 
@@ -132,8 +134,10 @@ class Experiment:
         z_fused_adj = model(features, learned_fused_adj)
 
         if args.augment_type == 'random':
+
             adjs_aug = [edge_deletion(adj.cpu().numpy(), args.dropedge_rate) if not args.sparse else adj for adj in adjs]
             adjs_aug = [torch.from_numpy(adj).float().to(device) if not args.sparse else adj for adj in adjs_aug]
+
         elif args.augment_type == 'generative':
             adjs_aug = graph_generative_augment(adjs, features, discriminator, sparse=args.sparse)
         if args.sparse:
@@ -164,6 +168,7 @@ class Experiment:
         print(args)
         device = torch.device('cuda:{}'.format(args.gpu) if torch.cuda.is_available() else 'cpu')
         dm = RestingDataModule(processed_dir=args.processed_dir, batch_size=args.batch_size)
+
         dm.setup()
         train_loader = dm.train_dataloader()
         val_loader = dm.val_dataloader()
@@ -260,6 +265,7 @@ class Experiment:
                     A_intra = A_intra.to(device).float()
                     A_global = A_global.to(device).float()
                 else:
+
                     # fallback (slow): 需要确保region_map/global_edges已加载
                     if 'region_map' not in globals() or 'global_edges' not in globals():
                         print("Warning: region_map or global_edges not available, using identity matrices")
@@ -270,6 +276,7 @@ class Experiment:
                         A_global_np, _, _ = build_global_view(ts.cpu().numpy(), w1=0.5, w2=0.5, fs=getattr(args, 'fs', 1.0))
                         A_intra = torch.from_numpy(A_intra_np).float().to(device)
                         A_global = torch.from_numpy(A_global_np).float().to(device)
+
 
                 adjs = [A_intra, A_global]
 

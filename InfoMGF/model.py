@@ -4,7 +4,7 @@ import torch.nn.functional as F
 import copy
 import math
 import dgl
-from graph_learner import ATT_learner
+from graph_learner import *
 from layers import GCNConv_dense, GCNConv_dgl
 from torch.nn import Sequential, Linear, ReLU
 from utils import *
